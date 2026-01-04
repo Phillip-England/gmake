@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gmake - Remote Makefile Executor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans antialiased selection:bg-cyan-500 selection:text-white">
+
+    <div class="max-w-4xl mx-auto px-6 py-12">
+        
+        <header class="mb-12 border-b border-gray-800 pb-8">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="h-12 w-12 bg-cyan-500 rounded-lg flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                    <span class="text-2xl font-bold text-white">G</span>
+                </div>
+                <h1 class="text-4xl font-bold text-white tracking-tight">gmake</h1>
+            </div>
+            <p class="text-xl text-gray-400 leading-relaxed">
+                A lightweight Go tool to execute <code class="text-cyan-400 bg-gray-800 px-1.5 py-0.5 rounded text-sm">Makefile</code> targets from local directories or remote GitHub repositories with zero disk footprint.
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <div class="md:col-span-1 space-y-6">
+                
+                <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+                    <h3 class="text-sm uppercase tracking-wider text-gray-400 font-semibold mb-4">Requirements</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Go 1.25+</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Make</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Git</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+                    <h3 class="text-sm uppercase tracking-wider text-gray-400 font-semibold mb-4">Core Features</h3>
+                    <ul class="space-y-4">
+                        <li class="group">
+                            <div class="text-cyan-400 font-medium group-hover:text-cyan-300 transition-colors">Zero Footprint</div>
+                            <p class="text-xs text-gray-500 mt-1">Remote repos are cloned to temp storage and deleted immediately after execution, even on errors.</p>
+                        </li>
+                        <li class="group">
+                            <div class="text-cyan-400 font-medium group-hover:text-cyan-300 transition-colors">Smart Listing</div>
+                            <p class="text-xs text-gray-500 mt-1">Parses Makefiles to visualize targets and their underlying commands.</p>
+                        </li>
+                        <li class="group">
+                            <div class="text-cyan-400 font-medium group-hover:text-cyan-300 transition-colors">Unified Interface</div>
+                            <p class="text-xs text-gray-500 mt-1">Same syntax for local directories and remote URLs.</p>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="md:col-span-2 space-y-10">
+
+                <section>
+                    <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Installation
+                    </h2>
+                    <div class="bg-gray-950 rounded-lg border border-gray-800 p-4 font-mono text-sm overflow-x-auto">
+                        <div class="flex gap-2">
+                            <span class="text-gray-500">$</span>
+                            <span class="text-cyan-300">git clone https://github.com/phillip-england/gmake.git</span>
+                        </div>
+                        <div class="flex gap-2 mt-2">
+                            <span class="text-gray-500">$</span>
+                            <span class="text-cyan-300">cd gmake</span>
+                        </div>
+                        <div class="flex gap-2 mt-2">
+                            <span class="text-gray-500">$</span>
+                            <span class="text-white">go build -o gmake main.go</span>
+                        </div>
+                        <div class="flex gap-2 mt-2">
+                            <span class="text-gray-500">$</span>
+                            <span class="text-gray-400"># Optional: Move to PATH</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-gray-500">$</span>
+                            <span class="text-white">sudo mv gmake /usr/local/bin/</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Usage
+                    </h2>
+                    <p class="text-gray-400 mb-6">
+                        The syntax is <code class="bg-gray-800 px-1 py-0.5 rounded text-cyan-400">gmake &lt;source&gt; &lt;command&gt;</code>.
+                    </p>
+
+                    <div class="space-y-6">
+                        
+                        <div class="relative group">
+                            <div class="absolute -inset-0.5 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-lg opacity-30 group-hover:opacity-50 transition duration-200"></div>
+                            <div class="relative bg-gray-900 rounded-lg p-5">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h3 class="font-semibold text-white">Local Directory</h3>
+                                    <span class="text-xs text-gray-500 uppercase font-mono">./</span>
+                                </div>
+                                <div class="font-mono text-sm space-y-2">
+                                    <div class="flex gap-2">
+                                        <span class="text-gray-500"># List available commands in current dir</span>
+                                    </div>
+                                    <div class="flex gap-2 text-cyan-300">
+                                        gmake . list
+                                    </div>
+                                    <div class="h-px bg-gray-800 my-2"></div>
+                                    <div class="flex gap-2">
+                                        <span class="text-gray-500"># Run 'build' target locally</span>
+                                    </div>
+                                    <div class="flex gap-2 text-cyan-300">
+                                        gmake . build
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative group">
+                            <div class="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg opacity-30 group-hover:opacity-50 transition duration-200"></div>
+                            <div class="relative bg-gray-900 rounded-lg p-5">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h3 class="font-semibold text-white">Remote Repository</h3>
+                                    <span class="text-xs text-gray-500 uppercase font-mono">GITHUB</span>
+                                </div>
+                                <div class="font-mono text-sm space-y-2">
+                                    <div class="flex gap-2">
+                                        <span class="text-gray-500"># Fetch repo, list commands, delete repo</span>
+                                    </div>
+                                    <div class="flex gap-2 text-pink-300">
+                                        gmake github.com/user/project list
+                                    </div>
+                                    <div class="h-px bg-gray-800 my-2"></div>
+                                    <div class="flex gap-2">
+                                        <span class="text-gray-500"># Fetch repo, run 'install', delete repo</span>
+                                    </div>
+                                    <div class="flex gap-2 text-pink-300">
+                                        gmake github.com/user/project install
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        How It Works
+                    </h2>
+                    <div class="prose prose-invert max-w-none text-gray-400">
+                        <p>
+                            When executing a remote command, <code class="text-cyan-400">gmake</code> follows a strict lifecycle to ensure cleanliness:
+                        </p>
+                        <ol class="list-decimal pl-5 space-y-2 mt-4 marker:text-cyan-500">
+                            <li>
+                                <strong class="text-white">Resolution:</strong> Detects if the source is a local path or a GitHub URL.
+                            </li>
+                            <li>
+                                <strong class="text-white">Allocation:</strong> Creates a temporary directory using <code class="bg-gray-800 px-1 rounded text-sm">os.MkdirTemp</code>.
+                            </li>
+                            <li>
+                                <strong class="text-white">Cloning:</strong> Performs a shallow clone (<code class="bg-gray-800 px-1 rounded text-sm">git clone --depth 1</code>) to minimize bandwidth.
+                            </li>
+                            <li>
+                                <strong class="text-white">Execution:</strong> Runs the requested Make target inside the temp directory.
+                            </li>
+                            <li>
+                                <strong class="text-white">Cleanup:</strong> Uses <code class="bg-gray-800 px-1 rounded text-sm">defer os.RemoveAll()</code> to guarantee the temporary directory is deleted, even if the program crashes or the Make command fails.
+                            </li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="border-t border-gray-800 pt-8">
+                     <h2 class="text-xl font-bold text-white mb-4">Repository Structure</h2>
+                     <div class="grid grid-cols-1 gap-4">
+                         <div class="bg-gray-800 p-4 rounded-lg flex items-start gap-4">
+                             <div class="mt-1">
+                                 <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                             </div>
+                             <div>
+                                 <h4 class="text-white font-mono text-sm">main.go</h4>
+                                 <p class="text-sm text-gray-400 mt-1">Contains the complete logic: argument parsing, git operations, Makefile regex parsing, and execution loop.</p>
+                             </div>
+                         </div>
+                         <div class="bg-gray-800 p-4 rounded-lg flex items-start gap-4">
+                             <div class="mt-1">
+                                 <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                             </div>
+                             <div>
+                                 <h4 class="text-white font-mono text-sm">go.mod</h4>
+                                 <p class="text-sm text-gray-400 mt-1">Defines the module <code class="text-xs bg-gray-900 px-1 rounded">github.com/phillip-england/gmake</code>. No external Go dependencies are used.</p>
+                             </div>
+                         </div>
+                     </div>
+                </section>
+
+            </div>
+        </div>
+
+        <footer class="mt-20 border-t border-gray-800 pt-8 text-center text-gray-600 text-sm">
+            <p>Generated for <span class="text-gray-400">gmake</span></p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
